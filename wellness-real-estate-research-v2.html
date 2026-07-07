@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Longevity-девелопмент v2 — услуги, плейбук, маркетинг, право, ЦА</title>
+<style>
+  :root{
+    --bg:#0c1116;--bg-soft:#141b23;--card:#171f28;--card-2:#1c2530;--line:#28323e;
+    --ink:#e8edf2;--ink-soft:#a9b6c3;--ink-dim:#6f7e8c;
+    --accent:#4fd1a5;--accent-2:#5aa9ff;--gold:#e0b872;--warn:#e5a95b;--red:#e57373;
+    --radius:16px;--maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+
+  .hero{max-width:var(--maxw);margin:0 auto;padding:64px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px;padding:6px 12px;border:1px solid rgba(79,209,165,.3);border-radius:999px;background:rgba(79,209,165,.06)}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{font-size:clamp(16px,2.2vw,20px);color:var(--ink-soft);max-width:840px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:13px;color:var(--ink-dim)}
+  .meta-row b{color:var(--ink-soft);font-weight:600}
+
+  /* NAV */
+  .nav{max-width:var(--maxw);margin:26px auto 0;display:flex;flex-wrap:wrap;gap:10px}
+  .nav a{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--card)}
+  .nav a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  section{max-width:var(--maxw);margin:0 auto;padding:54px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sec-head .idx{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+  .sec-sub{color:var(--ink-dim);font-size:14px;margin-left:auto;text-align:right;max-width:340px}
+  h3.blk{font-size:16px;font-weight:800;color:var(--gold);margin:26px 0 12px;letter-spacing:.01em;text-transform:uppercase;font-size:13px}
+
+  .prose{color:var(--ink-soft);font-size:16px;max-width:880px}
+  .prose p{margin-bottom:14px}.prose strong{color:var(--ink);font-weight:600}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+  .kpi{background:linear-gradient(160deg,var(--card),var(--bg-soft));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .kpi .num{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .kpi .num .u{font-size:15px;color:var(--accent);font-weight:700}
+  .kpi .lbl{font-size:12px;color:var(--ink-dim);margin-top:6px;line-height:1.4}
+
+  /* SERVICE CATALOG */
+  .catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+  .svc::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--accent),var(--accent-2))}
+  .svc h4{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .svc ul{list-style:none;display:grid;gap:8px}
+  .svc li{font-size:14px;color:var(--ink-soft);padding-left:18px;position:relative}
+  .svc li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+  .svc li b{color:var(--ink)}
+
+  /* OPERATOR CHIPS */
+  .ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .op{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--ink-soft);flex:1;min-width:150px}
+  .op b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+  /* MODEL CARDS */
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .mdl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .mdl .t{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--accent)}
+  .mdl p{font-size:13.5px;color:var(--ink-soft)}
+
+  /* PLAYBOOK */
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .step .n{counter-increment:s;flex-shrink:0;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#0c1116}
+  .step .n::before{content:counter(s)}
+  .step .c h4{font-size:15.5px;font-weight:700;margin-bottom:3px}
+  .step .c p{font-size:14px;color:var(--ink-soft)}
+
+  /* WELL tiers */
+  .tiers{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .tier{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .tier .b{font-size:13px;font-weight:800}
+  .tier .p{font-size:20px;font-weight:800;color:var(--accent);margin-top:2px}
+  .tier.bz .b{color:#c88b5a}.tier.sv .b{color:#b8c2cc}.tier.gd .b{color:var(--gold)}.tier.pt .b{color:#8fd4ff}
+
+  /* MARKETING do/dont */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .dd .col{border-radius:var(--radius);padding:20px;border:1px solid var(--line)}
+  .dd .can{background:linear-gradient(160deg,rgba(79,209,165,.07),transparent);border-color:rgba(79,209,165,.28)}
+  .dd .cant{background:linear-gradient(160deg,rgba(229,115,115,.07),transparent);border-color:rgba(229,115,115,.3)}
+  .dd h4{font-size:15px;margin-bottom:12px}.dd .can h4{color:var(--accent)}.dd .cant h4{color:var(--red)}
+  .dd ul{list-style:none;display:grid;gap:9px}
+  .dd li{font-size:14px;color:var(--ink-soft);padding-left:20px;position:relative}
+  .dd .can li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .dd .cant li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700}
+
+  /* LEGAL TABLE */
+  .legal{display:grid;gap:16px}
+  .country{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .country .ch{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--card-2);border-bottom:1px solid var(--line)}
+  .country .ch .fl{font-size:22px}
+  .country .ch .nm{font-size:17px;font-weight:800}
+  .country .ch .vb{margin-left:auto;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:6px}
+  .vb.ok{background:rgba(79,209,165,.12);color:var(--accent);border:1px solid rgba(79,209,165,.3)}
+  .vb.part{background:rgba(229,169,91,.12);color:var(--warn);border:1px solid rgba(229,169,91,.3)}
+  .country .cb{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .country .cell h5{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);margin-bottom:6px;font-weight:700}
+  .country .cell p{font-size:13.5px;color:var(--ink-soft)}
+  .country .cell b{color:var(--ink)}
+
+  /* SEGMENTS */
+  .segs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .seg{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;border-top:3px solid var(--accent-2)}
+  .seg .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-2)}
+  .seg h4{font-size:16px;font-weight:800;margin:6px 0 8px}
+  .seg p{font-size:13.5px;color:var(--ink-soft)}
+  .seg .mot{margin-top:10px;font-size:12px;color:var(--ink-dim)}
+  .seg .mot b{color:var(--gold)}
+
+  /* WEALTH stats */
+  .tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl thead th{background:var(--card-2);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);font-weight:700}
+  .tbl tbody tr{background:var(--card)}.tbl tbody tr:hover{background:var(--card-2)}
+  .tbl td:first-child{font-weight:700;color:var(--ink)}
+  .tbl .g{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
+  .callout{background:linear-gradient(160deg,rgba(229,169,91,.07),transparent);border:1px solid rgba(229,169,91,.28);border-radius:var(--radius);padding:22px;margin-top:20px}
+  .callout h4{color:var(--warn);font-size:15px;margin-bottom:12px}
+  .callout ul{list-style:none;display:grid;gap:10px}
+  .callout li{font-size:14px;color:var(--ink-soft);padding-left:20px;position:relative}
+  .callout li::before{content:"▹";position:absolute;left:0;color:var(--warn)}
+  .callout li b{color:var(--ink)}
+
+  .src-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+  .src{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:12.5px}
+  .src .q-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+  .q-primary{background:rgba(79,209,165,.12);color:var(--accent);border:1px solid rgba(79,209,165,.3)}
+  .q-secondary{background:rgba(90,169,255,.12);color:var(--accent-2);border:1px solid rgba(90,169,255,.3)}
+  .src a{word-break:break-word;color:var(--ink-soft)}.src a:hover{color:var(--accent-2)}
+
+  footer{max-width:var(--maxw);margin:66px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:860px){
+    .kpis,.catalog,.models,.dd,.segs,.src-list,.country .cb{grid-template-columns:1fr}
+    .sec-sub{display:none}.tbl{display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="eyebrow">Deep Research · Часть 2 · Практический плейбук</span>
+  <h1>Longevity-резиденции: <span class="grad">услуги, плейбук девелопера, маркетинг, право и ЦА</span></h1>
+  <p class="lede">Что именно оказывается на территории комплекса, что должен сделать девелопер, чтобы поймать тренд, как это работает в рекламе (и где регуляторные красные линии), юридические ограничения по Таиланду, Индонезии, Кипру и Греции — и детальный портрет целевой аудитории.</p>
+  <div class="meta-row">
+    <span><b>Дата:</b> июль 2026</span>
+    <span><b>Исследований:</b> 2 (услуги/право + ЦА)</span>
+    <span><b>Источников:</b> 53</span>
+    <span><b>Фактов подтверждено:</b> 47</span>
+    <span><b>Метод:</b> состязательная верификация 3 голоса/факт</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#svc">1 · Услуги на территории</a>
+  <a href="#dev">2 · Плейбук девелопера</a>
+  <a href="#mkt">3 · Маркетинг и health claims</a>
+  <a href="#law">4 · Право по 4 странам</a>
+  <a href="#ca">5 · Целевая аудитория</a>
+  <a href="#src">Источники</a>
+</nav>
+
+<!-- ============ 1. УСЛУГИ ============ -->
+<section id="svc">
+  <div class="sec-head"><span class="idx">01</span><h2>Какие услуги оказываются на территории</h2><span class="sec-sub">Каталог сервисов longevity/wellness-комплекса</span></div>
+  <div class="prose"><p>Ведущие longevity-клиники внутри резиденций дают <strong>стандартизированный диагностический пакет</strong> плюс меню продвинутых терапий. Ниже — то, что реально предлагают операторы уровня Fountain Life, Clinique La Prairie, SHA, Six Senses.</p></div>
+
+  <div class="catalog" style="margin-top:18px">
+    <div class="svc">
+      <h4>🔬 Диагностика и биомаркеры</h4>
+      <ul>
+        <li><b>Whole-body MRI</b> и продвинутая визуализация (у Fountain Life — в один день)</li>
+        <li><b>Анализ крови 100+ биомаркеров</b></li>
+        <li><b>Эпигенетические «часы старения»</b> (aging clock)</li>
+        <li><b>Полногеномное секвенирование</b> (whole-genome)</li>
+        <li><b>VO₂ max</b> и <b>DEXA</b> (состав тела)</li>
+        <li>AI-диагностика: ~150 ГБ данных о здоровье на члена (Fountain Life)</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <h4>💉 Терапии и интервенции</h4>
+      <ul>
+        <li><b>NAD+ IV-терапия</b>, IV-инфузии</li>
+        <li><b>Стволовые клетки</b>, <b>PRP</b>, <b>экзосомы</b></li>
+        <li><b>Криотерапия</b> и <b>гипербарическая оксигенация</b></li>
+        <li><b>Пептидная терапия</b></li>
+        <li>Biohacking, восстановление, recovery-зоны</li>
+        <li>Эстетическая медицина, физиотерапия/реабилитация</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <h4>🧘 Wellness и образ жизни</h4>
+      <ul>
+        <li>Спа и гидротерапия, термальные контуры</li>
+        <li>Фитнес, движение (пилатес, йога), Movement Pavilion</li>
+        <li>Нутрициология и персонализированное питание</li>
+        <li>Ментальное здоровье, медитация, Mind &amp; Body</li>
+        <li>Сон-лаборатории и восстановление сна</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <h4>🩺 Медицинская модель</h4>
+      <ul>
+        <li><b>Превентивная и longevity-медицина</b> (раннее выявление болезней)</li>
+        <li><b>Консьерж-медицина</b> — персональный доступ к врачам</li>
+        <li>Выделенный <b>Longevity Center</b> внутри комплекса (пример: Six Senses Residences Dubai Marina)</li>
+        <li>Прямой доступ резидента к health resort оператора-бренда</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="blk">Операторы, которые «ставят» медицину в резиденцию</h3>
+  <div class="ops">
+    <div class="op"><b>Fountain Life</b>Членство CORE/APEX/Executive, whole-body MRI, AI-диагностика</div>
+    <div class="op"><b>Clinique La Prairie</b>Швейцарская longevity-клиника, 4 столпа</div>
+    <div class="op"><b>SHA Wellness</b>Медцентр + павильоны движения/питания/разума</div>
+    <div class="op"><b>Canyon Ranch</b>Wellness-резорт-оператор</div>
+    <div class="op"><b>RAKxa / Lanserhof</b>Медико-wellness интегративные клиники</div>
+    <div class="op"><b>Delos</b>Стандарт WELL, здоровье среды здания</div>
+  </div>
+
+  <h3 class="blk">Как это организовано операционно (3 модели)</h3>
+  <div class="models">
+    <div class="mdl"><div class="t">Клиника внутри</div><p>Медцентр/Longevity Center встроен прямо в комплекс — как часть общих зон. Пример: Six Senses Residences Dubai Marina с on-site Longevity Center, крио и гипербарикой.</p></div>
+    <div class="mdl"><div class="t">Партнёрство с брендом-оператором</div><p>Девелопер лицензирует медицинский/wellness-бренд (CLP, SHA, Six Senses, Fountain Life), который управляет клиникой и несёт медлицензию и репутацию.</p></div>
+    <div class="mdl"><div class="t">Членство / подписка</div><p>Рекуррентный доход: медуслуги продаются как tiered-членство (Fountain Life: CORE → APEX → Executive Health), а не разовые услуги. Отдельный поток выручки сверх продажи метров.</p></div>
+  </div>
+</section>
+
+<!-- ============ 2. ПЛЕЙБУК ДЕВЕЛОПЕРА ============ -->
+<section id="dev">
+  <div class="sec-head"><span class="idx">02</span><h2>Что может и должен девелопер</h2><span class="sec-sub">Как поймать тренд longevity-резиденций</span></div>
+  <div class="steps">
+    <div class="step"><div class="n"></div><div class="c"><h4>Взять оператора-бренд на стадии проектирования</h4><p>Медицинский/wellness-бренд (CLP, SHA, Six Senses, Fountain Life, Canyon Ranch) закладывается в концепцию до котлована — он несёт медлицензию, протоколы и маркетинговый капитал. Это и есть история для off-plan продаж.</p></div></div>
+    <div class="step"><div class="n"></div><div class="c"><h4>Сертифицировать здание по WELL (Delos / IWBI)</h4><p>WELL Building Standard — верифицируемое доказательство «здорового здания» по 10 концепциям (воздух, вода, питание, свет, движение, тепловой комфорт, звук, материалы, разум, сообщество).</p></div></div>
+    <div class="step"><div class="n"></div><div class="c"><h4>Заложить нейро-дизайн в архитектуру</h4><p>Биофильный дизайн, циркадное освещение, акустика — принципы нейронауки, улучшающие когнитивные функции и дающие премию. Плюс качество воздуха и воды, планировки под здоровье.</p></div></div>
+    <div class="step"><div class="n"></div><div class="c"><h4>Построить бизнес-модель с рекуррентным доходом</h4><p>Не только продажа метров: членство в клинике/wellness-хабе, управление оператором, сервисный доход. Wellness-жильё даёт премию <b>10–25%</b> к цене (см. блок ЦА).</p></div></div>
+  </div>
+
+  <h3 class="blk">WELL Building Standard — уровни сертификации</h3>
+  <div class="tiers">
+    <div class="tier bz"><div class="b">BRONZE</div><div class="p">40+</div></div>
+    <div class="tier sv"><div class="b">SILVER</div><div class="p">50+</div></div>
+    <div class="tier gd"><div class="b">GOLD</div><div class="p">60+</div></div>
+    <div class="tier pt"><div class="b">PLATINUM</div><div class="p">80+</div></div>
+  </div>
+  <p style="font-size:13px;color:var(--ink-dim);margin-top:10px">Разработан Delos Living, администрируется International WELL Building Institute (IWBI). Performance-based: баллы за реальные показатели среды здания.</p>
+</section>
+
+<!-- ============ 3. МАРКЕТИНГ ============ -->
+<section id="mkt">
+  <div class="sec-head"><span class="idx">03</span><h2>Как это работает в рекламе — и красные линии</h2><span class="sec-sub">Позиционирование longevity vs. регуляторный риск health claims</span></div>
+  <div class="prose"><p>Маркетинг longevity-недвижимости строится на месседжах <strong>healthspan</strong> («живи дольше и лучше»), сторителлинге и авторитете экспертов (Tony Robbins и Peter Diamandis стоят за The Estate/Fountain Life-экосистемой). Но как только реклама переходит от образа жизни к <strong>медицинским обещаниям</strong> — включается регулятор.</p></div>
+
+  <div class="dd">
+    <div class="col can">
+      <h4>✓ Что можно и работает</h4>
+      <ul>
+        <li>Месседжи об образе жизни, <b>healthspan</b>, сообществе, качестве среды</li>
+        <li>Факты о наличии оборудования и услуг (MRI, крио, клиника)</li>
+        <li>Авторитет партнёров-экспертов и брендов</li>
+        <li>WELL-сертификация как <b>верифицируемое</b> доказательство</li>
+        <li>Данные о премии/ROI и инвестиционной ценности</li>
+      </ul>
+    </div>
+    <div class="col cant">
+      <h4>✕ Красные линии (риск претензий)</h4>
+      <ul>
+        <li>Обещания «<b>обратить старение</b>», вылечить болезни, продлить жизнь без доказательств</li>
+        <li>Заявления о повышении гормона роста / стволовых клеток без RCT</li>
+        <li>Скрытые «disease claims» через structure/function-формулировки</li>
+        <li>Health-claims без «competent and reliable scientific evidence»</li>
+        <li>Любые медицинские результаты без клинических испытаний (RCT)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>⚠ Прецедент FTC (США): дело ReJuvenation, 2020</h4>
+    <ul>
+      <li>FTC оштрафовала маркетологов anti-aging-таблетки за <b>обманчивые заявления</b>, что продукт — «панацея» от возрастных болезней (повреждение клеток, инфаркт, слепота, глухота) и «самого старения».</li>
+      <li>Конкретно недопустимыми признали заявления, что продукт <b>обращает старение</b>, повышает <b>гормон роста (HGH)</b> и число <b>стволовых клеток</b>.</li>
+      <li>Правило FTC: health-benefit claims должны подтверждаться <b>рандомизированными контролируемыми исследованиями (RCT)</b> — «самой надёжной формой доказательств»; животные/in-vitro/наблюдательные исследования недостаточны.</li>
+      <li>Даже «structure/function»-заявление, если оно <b>подразумевает</b> лечение болезни, требует доказательства подразумеваемого disease-claim.</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--ink-dim);margin-top:12px">Это стандарт США (FTC), но принцип обоснованности health claims применим широко; в ЕС и по локальному праву (Кипр, Греция) правила рекламы медуслуг обычно ещё строже. Медицинскую часть должен рекламировать лицензированный медоператор.</p>
+  </div>
+</section>
+
+<!-- ============ 4. ПРАВО ============ -->
+<section id="law">
+  <div class="sec-head"><span class="idx">04</span><h2>Законодательные ограничения по 4 странам</h2><span class="sec-sub">Владение недвижимостью · медлицензии · резидентство</span></div>
+
+  <div class="legal">
+
+    <div class="country">
+      <div class="ch"><span class="fl">🇹🇭</span><span class="nm">Таиланд</span><span class="vb ok">✓ Верифицировано</span></div>
+      <div class="cb">
+        <div class="cell"><h5>Владение иностранцем</h5><p>Кондо — <b>100% freehold</b> в собственность (титул Chanote) бессрочно. Но <b>квота 49%</b> площади на проект для иностранцев (51% — тайцам). <b>Землю иностранец не владеет</b>: вилла = здание в собственность + земля в аренду.</p></div>
+        <div class="cell"><h5>Аренда земли (leasehold)</h5><p>Максимум <b>30 лет</b> (Гражд. кодекс, ст. 540), регистрируется в Земельном департаменте. <b>Верховный суд (дело 4655/2566, март 2025)</b>: срок сверх 30 лет ничтожен, а заранее прописанные оговорки о продлении на новые 30-летия <b>недействительны</b>.</p></div>
+        <div class="cell"><h5>Медицинская деятельность</h5><p>Клиника требует тайской медлицензии; иностранное владение медбизнесом ограничено — на практике работают через лицензированного местного оператора/партнёра. <span style="color:var(--warn)">(источник не прошёл верификацию — уточнить у юриста)</span></p></div>
+        <div class="cell"><h5>Резидентство / визы</h5><p>Thailand Elite / Privilege и <b>LTR (Long-Term Resident)</b> visa для состоятельных и wellness-туристов. <span style="color:var(--warn)">(общая рамка — уточнить актуальные пороги)</span></p></div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="ch"><span class="fl">🇨🇾</span><span class="nm">Кипр</span><span class="vb ok">✓ Верифицировано (частично)</span></div>
+      <div class="cb">
+        <div class="cell"><h5>Владение иностранцем</h5><p><b>Граждане ЕС</b> покупают на тех же правах, что киприоты, без спец-разрешения. <b>Не-ЕС</b> (включая UK после Brexit) — нужна <b>разрешение Совета министров</b> на приобретение недвижимости. Кипр закрывает лазейки для не-ЕС покупателей (2025).</p></div>
+        <div class="cell"><h5>Реклама и медуслуги</h5><p>Регулирование рекламы по правилам ЕС/локальным (Chambers Advertising 2025, Cyprus) — строже к health claims, чем США. <span style="color:var(--warn)">(источник собран, не в топ-верификации)</span></p></div>
+        <div class="cell"><h5>Медицинская деятельность</h5><p>Клиники лицензируются по нацправилам минздрава; ЕС-рамка. <span style="color:var(--warn)">(требует юридической проверки)</span></p></div>
+        <div class="cell"><h5>Резидентство</h5><p>Инвест-резидентство Кипра (программа постоянного ВНЖ через покупку недвижимости). <span style="color:var(--warn)">(уточнить актуальные пороги — программа менялась)</span></p></div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="ch"><span class="fl">🇮🇩</span><span class="nm">Индонезия (Бали)</span><span class="vb part">◑ Требует проверки</span></div>
+      <div class="cb">
+        <div class="cell"><h5>Владение иностранцем</h5><p>Иностранец <b>не может</b> владеть freehold (Hak Milik). Инструменты: <b>Hak Pakai</b> (право пользования), <b>leasehold</b> (аренда, обычно 25–30 лет + продления), или <b>PT PMA</b> (иностранная компания) с Hak Guna Bangunan для коммерческих проектов.</p></div>
+        <div class="cell"><h5>Медицинская деятельность</h5><p>Лицензирование медбизнеса для иностранных инвесторов ограничено, ведётся через PT PMA и локальные разрешения минздрава.</p></div>
+        <div class="cell"><h5>Реклама медуслуг</h5><p>Регулируется индонезийским минздравом и рекламным правом; health claims ограничены.</p></div>
+        <div class="cell"><h5>Резидентство / визы</h5><p><b>Second Home Visa</b> и инвест-визы для состоятельных иностранцев.</p></div>
+      </div>
+      <p style="font-size:12px;color:var(--warn);padding:0 20px 16px">⚠ Данные по Индонезии собраны из источников (balipropertyrules.com), но не прошли состязательную верификацию в этом проходе — общая рамка, обязательна проверка у местного юриста.</p>
+    </div>
+
+    <div class="country">
+      <div class="ch"><span class="fl">🇬🇷</span><span class="nm">Греция</span><span class="vb part">◑ Требует проверки</span></div>
+      <div class="cb">
+        <div class="cell"><h5>Владение иностранцем</h5><p>Иностранцы (в т.ч. не-ЕС) могут <b>свободно владеть freehold</b> недвижимостью; ограничения только в приграничных зонах (нужно разрешение). Одна из самых открытых юрисдикций из четырёх.</p></div>
+        <div class="cell"><h5>Golden Visa (резидентство)</h5><p>ВНЖ за инвестицию в недвижимость. Пороги <b>повышены в 2024–2025</b>: ~<b>€800k</b> в высокоспросных зонах (Афины, Салоники, Миконос, Санторини, крупные острова), <b>€400k</b> в остальных, <b>€250k</b> — для конверсии/реставрации.</p></div>
+        <div class="cell"><h5>Медицинская деятельность</h5><p>Лицензирование клиник по нацправилам минздрава Греции; ЕС-рамка рекламы медуслуг.</p></div>
+        <div class="cell"><h5>Кто покупает</h5><p>Лидеры Golden Visa — Китай, Турция, Израиль (по данным СМИ).</p></div>
+      </div>
+      <p style="font-size:12px;color:var(--warn);padding:0 20px 16px">⚠ Пороги Golden Visa и детали собраны из источников (xiphiasimmigration, tsiricos), но не прошли верификацию в топ-25 — подтвердить актуальные значения перед использованием.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5. ЦА ============ -->
+<section id="ca">
+  <div class="sec-head"><span class="idx">05</span><h2>Целевая аудитория и сегменты</h2><span class="sec-sub">Кто покупает и почему платит премию</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">713 626</div><div class="lbl">UHNWI в мире (2026), было 551 435 в 2021 — <b>~89 новых в день</b> пересекают порог $30M</div></div>
+    <div class="kpi"><div class="num">60<span class="u">%</span></div><div class="lbl">потребителей называют health &amp; wellness главной причиной выбора характеристик жилья (+17 п.п. за 2 года)</div></div>
+    <div class="kpi"><div class="num">+28.1<span class="u">%</span></div><div class="lbl">прогноз роста числа UHNWI за 2023–2028 (Knight Frank)</div></div>
+    <div class="kpi"><div class="num">$8.5<span class="u">B</span></div><div class="lbl">инвестиций в longevity в 2024 (более чем удвоение) — капитал идёт в тему</div></div>
+  </div>
+
+  <div class="prose" style="margin-top:26px"><p><strong>Ядро ЦА — HNWI и UHNWI</strong> (порог капитала $30M+ по Knight Frank). Сильнейший рост богатства — Ближний Восток и Азия (Индия ~50%, Китай ~47% нового богатства/роста пула UHNWI), что совпадает с географией спроса на брендированные и wellness-резиденции. Здоровье стало <strong>самостоятельным мотиватором покупки</strong>, а не удобством: wellness — уже 21% всех аменити в брендированных схемах.</p></div>
+
+  <h3 class="blk">Мотивационные сегменты покупателей</h3>
+  <div class="segs">
+    <div class="seg"><span class="tag">Сегмент А</span><h4>Longevity-энтузиасты / biohackers</h4><p>Ориентированы на продление жизни и healthspan, хотят диагностику и продвинутые терапии рядом с домом. Ранние адоптеры темы.</p><div class="mot"><b>Мотив:</b> здоровье, контроль, доступ к передовой медицине</div></div>
+    <div class="seg"><span class="tag">Сегмент Б</span><h4>Wellness-туристы → покупатели</h4><p>Конверсия из wellness-туризма ($651B→$1.4T к 2027). Тратят больше обычных туристов (междунар. $1 764/поездка, +41%) — высокая платёжеспособность и вовлечённость.</p><div class="mot"><b>Мотив:</b> продлить опыт резорта, «жить в отпуске»</div></div>
+    <div class="seg"><span class="tag">Сегмент В</span><h4>Lifestyle / второй дом</h4><p>Покупают ради образа жизни и качества среды; проводят больше времени дома (гибридная работа), ценят сообщество и приватность.</p><div class="mot"><b>Мотив:</b> качество жизни, статус, комьюнити</div></div>
+    <div class="seg"><span class="tag">Сегмент Г</span><h4>Инвесторы (ROI)</h4><p>Покупают ради премии/аренды/перепродажи. Брендированная премия ~33% (до 45–47% в emerging), wellness +10–25%; пример Rancho Mission Viejo — перепродажа +12%.</p><div class="mot"><b>Мотив:</b> доходность, защита капитала, ликвидность бренда</div></div>
+    <div class="seg"><span class="tag">Сегмент Д</span><h4>Active seniors / senior-living с медуходом</h4><p>Состоятельные пенсионеры, которым нужен медицинский компонент и уход рядом. Растущая когорта на фоне старения богатых поколений.</p><div class="mot"><b>Мотив:</b> здоровье, безопасность, уход</div></div>
+    <div class="seg"><span class="tag">Сегмент Е</span><h4>Family offices / династии</h4><p>Семейные офисы и династии инвестируют в longevity (и как покупатели, и как инвесторы стартапов). $8.5B в longevity в 2024.</p><div class="mot"><b>Мотив:</b> капитал + личный интерес к долголетию</div></div>
+  </div>
+
+  <h3 class="blk">Рыночные данные, подтверждающие спрос</h3>
+  <table class="tbl">
+    <thead><tr><th>Показатель</th><th>Значение</th><th>Рост / прогноз</th></tr></thead>
+    <tbody>
+      <tr><td>Wellness real estate</td><td>$584B (2024)</td><td class="g">→ $1.1T к 2029 · +19.5%/год</td></tr>
+      <tr><td>Wellness-экономика (11 секторов)</td><td>$6.8T (2024)</td><td class="g">→ ~$9.8T к 2029 · +7.6%/год</td></tr>
+      <tr><td>Wellness-туризм</td><td>$651B (2022)</td><td class="g">→ $1.4T к 2027 · +16.6%/год</td></tr>
+      <tr><td>Премия wellness-жилья</td><td>+10–25%</td><td class="g">сред./верх. сегмент (мета-обзор 300+ иссл.)</td></tr>
+      <tr><td>Премия брендированных резиденций</td><td>+33% (сред.)</td><td class="g">до +45–47% в emerging-городах</td></tr>
+      <tr><td>Брендированные проекты в мире</td><td>740 (2024)</td><td class="g">+790 в pipeline к 2031 (~2x)</td></tr>
+      <tr><td>География pipeline</td><td>Ближний Восток 26.7%</td><td class="g">Сев. Америка падает 32.7%→26.2%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <h4>⚠ Что НЕ подтвердилось / пробелы в данных по ЦА</h4>
+    <ul>
+      <li><b>Демография не закрыта:</b> проверенных цифр по возрасту, доле миллениалов/Gen X, доле женщин, семейному положению покупателей именно longevity-резиденций — нет.</li>
+      <li><b>Сегменты не квантифицированы:</b> деление на biohackers / инвесторов / active seniors описано качественно, но без долей рынка — источники дают wellness как общий драйвер.</li>
+      <li><b>Конверсия туризм→недвижимость</b> прямо не измерена (связь косвенная: высокие траты туристов + упоминания Savills).</li>
+      <li><b>Страны происхождения покупателей опровергнуты:</b> конкретика по Дубаю (96% саудовцев, 86% индийцев) — <b>отклонена (0-3)</b>. Подтверждено только макро-направление: Ближний Восток + Азия лидируют.</li>
+      <li><b>Заинтересованность источников:</b> премии и размеры рынка от индустриальных органов (GWI, Savills, Knight Frank), консультирующих девелоперов; но цифры кросс-подтверждены (NAR подтверждает 10–25%).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ИСТОЧНИКИ ============ -->
+<section id="src">
+  <div class="sec-head"><span class="idx">06</span><h2>Ключевые источники</h2><span class="sec-sub">Primary / secondary</span></div>
+  <div class="src-list">
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.fountainlife.com/" target="_blank">Fountain Life — членство, whole-body MRI, AI-диагностика</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.ihgplc.com/en/news-and-media/news-releases/2024/six-senses-residences-dubai-marina-engineered-with-integrated-wellness-from-the-ground" target="_blank">IHG — Six Senses Residences Dubai Marina (Longevity Center)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://worldlongevityclinics.com/news/best-longevity-clinics-2026-comprehensive-guide/" target="_blank">World Longevity Clinics — диагностический пакет и терапии</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://gbdmagazine.com/wellness-real-estate/" target="_blank">GBD Magazine — WELL Building Standard (Delos/IWBI), уровни</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://globalwellnessinstitute.org/global-wellness-institute-blog/2025/03/25/wellness-communities-real-estate-trends-for-2025/" target="_blank">GWI — нейро-дизайн, циркадное освещение, биофилия</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance" target="_blank">FTC — Health Products Compliance (стандарт доказательств)</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.ftc.gov/news-events/news/press-releases/2020/02/ftc-takes-action-stop-anti-aging-cure-all-marketers-making-baseless-health-claims" target="_blank">FTC — дело ReJuvenation (anti-aging claims)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.savills.com/blog/article/225735-1/singapore-articles/the-foreign-buyer-s-complete-guide-to-thai-property-law-(2025-edition).aspx" target="_blank">Savills — гид по тайскому праву недвижимости (2025)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.austchamthailand.com/resources/news/thai-supreme-court-shuts-door-long-term-lease-loopholes-foreign-property-investors" target="_blank">AustCham — Верховный суд Таиланда о 30-летних лизах (2025)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://aristia.cy/guides/foreign-property-ownership-cyprus" target="_blank">Aristia — владение недвижимостью иностранцами на Кипре</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://balipropertyrules.com/guides/foreign-ownership-comparison-bali/" target="_blank">Bali Property Rules — владение иностранцами (Индонезия)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.xiphiasimmigration.com/news/greece-golden-visa-2025-thresholds" target="_blank">Xiphias — пороги Golden Visa Греции 2025</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.knightfrank.com/research/article/2026/4/wealth-sizing-model-2026-results" target="_blank">Knight Frank — Wealth Sizing Model 2026 (UHNWI)</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.knightfrank.co.uk/research/article/2025/9/the-global-branded-residence-survey-2025" target="_blank">Knight Frank — Global Branded Residence Survey 2025</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://pdf.savills.com/documents/Branded-Residences-Annual-Report-24-25.pdf" target="_blank">Savills — Branded Residences Annual Report 24/25</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://globalwellnessinstitute.org/press-room/press-releases/build-well-to-live-well-2025/" target="_blank">GWI — Build Well to Live Well 2025 (премии, рынок)</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://globalwellnessinstitute.org/global-wellness-institute-blog/2023/11/28/wellness-tourism-will-cross-the-1-trillion-mark-in-2024/" target="_blank">GWI — Wellness Tourism (траты туристов)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.prnewswire.com/news-releases/longevity-investment-more-than-doubled-to-8-5bn-in-2024--302453871.html" target="_blank">PRNewswire — инвестиции в longevity $8.5B (2024)</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Deep Research · Часть 2 · услуги + плейбук + маркетинг + право + ЦА · 2 исследования, 53 источника, 218 агентов-верификаторов</span>
+  <span>47 фактов подтверждено · 3 опровергнуто · Индонезия/Греция требуют юр. проверки</span>
+</footer>
+
+</body>
+</html>

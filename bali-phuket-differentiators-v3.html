@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бали / Пхукет — концепции-дифференциаторы для девелопера (v3)</title>
+<style>
+  :root{
+    --bg:#0c1116;--bg-soft:#141b23;--card:#171f28;--card-2:#1c2530;--line:#28323e;
+    --ink:#e8edf2;--ink-soft:#a9b6c3;--ink-dim:#6f7e8c;
+    --accent:#4fd1a5;--accent-2:#5aa9ff;--gold:#e0b872;--warn:#e5a95b;--red:#e57373;
+    --t1:#4fd1a5;--t2:#5aa9ff;--t3:#8b93a0;
+    --radius:16px;--maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 20px 80px}
+  a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+
+  .hero{max-width:var(--maxw);margin:0 auto;padding:64px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px;padding:6px 12px;border:1px solid rgba(79,209,165,.3);border-radius:999px;background:rgba(79,209,165,.06)}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lede{font-size:clamp(16px,2.2vw,20px);color:var(--ink-soft);max-width:840px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:13px;color:var(--ink-dim)}
+  .meta-row b{color:var(--ink-soft);font-weight:600}
+
+  section{max-width:var(--maxw);margin:0 auto;padding:54px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sec-head .idx{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+  .sec-sub{color:var(--ink-dim);font-size:14px;margin-left:auto;text-align:right;max-width:340px}
+
+  .prose{color:var(--ink-soft);font-size:16px;max-width:880px}
+  .prose p{margin-bottom:14px}.prose strong{color:var(--ink);font-weight:600}
+
+  /* legend */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .lg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.t1{background:var(--t1)}.dot.t2{background:var(--t2)}.dot.t3{background:var(--t3)}
+
+  /* market compare */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .mkt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+  .mkt::before{content:"";position:absolute;inset:0 auto 0 0;width:4px}
+  .mkt.ph::before{background:linear-gradient(#5aa9ff,#4fd1a5)}
+  .mkt.ba::before{background:linear-gradient(#e0b872,#e57373)}
+  .mkt .fl{font-size:26px}
+  .mkt h3{font-size:20px;font-weight:800;margin:6px 0 4px}
+  .mkt .stat{font-size:13px;color:var(--ink-soft);margin-bottom:14px}
+  .mkt ul{list-style:none;display:grid;gap:9px}
+  .mkt li{font-size:14px;color:var(--ink-soft);padding-left:18px;position:relative}
+  .mkt li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+  .mkt li b{color:var(--ink)}
+  .niche{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(79,209,165,.07);border:1px solid rgba(79,209,165,.25);font-size:13px;color:var(--ink-soft)}
+  .niche b{color:var(--accent)}
+
+  /* concept cards */
+  .concepts{display:grid;gap:16px}
+  .cpt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden}
+  .cpt::before{content:"";position:absolute;inset:0 auto 0 0;width:4px}
+  .cpt.t1::before{background:var(--t1)}.cpt.t2::before{background:var(--t2)}.cpt.t3::before{background:var(--t3)}
+  .cpt .top{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .cpt h3{font-size:18px;font-weight:800}
+  .cpt .badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:6px}
+  .badge.t1{background:rgba(79,209,165,.12);color:var(--t1);border:1px solid rgba(79,209,165,.3)}
+  .badge.t2{background:rgba(90,169,255,.12);color:var(--t2);border:1px solid rgba(90,169,255,.3)}
+  .badge.t3{background:rgba(139,147,160,.12);color:var(--t3);border:1px solid rgba(139,147,160,.3)}
+  .cpt .prem{margin-left:auto;font-size:22px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .cpt .prem.muted{color:var(--ink-dim);font-size:15px}
+  .cpt p{font-size:14.5px;color:var(--ink-soft);margin-bottom:10px}
+  .cpt p:last-child{margin-bottom:0}
+  .cpt .ex{font-size:13px;color:var(--ink-dim)}
+  .cpt .ex b{color:var(--ink-soft)}
+  .cpt .apply{margin-top:10px;font-size:13px;padding-top:10px;border-top:1px solid var(--line)}
+  .cpt .apply b{color:var(--gold)}
+
+  /* stat table */
+  .tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl thead th{background:var(--card-2);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);font-weight:700}
+  .tbl tbody tr{background:var(--card)}.tbl tbody tr:hover{background:var(--card-2)}
+  .tbl td:first-child{font-weight:700;color:var(--ink)}
+  .tbl .g{color:var(--accent);font-weight:700}
+
+  .callout{border-radius:var(--radius);padding:22px;margin-top:8px}
+  .callout.warn{background:linear-gradient(160deg,rgba(229,169,91,.07),transparent);border:1px solid rgba(229,169,91,.28)}
+  .callout.red{background:linear-gradient(160deg,rgba(229,115,115,.07),transparent);border:1px solid rgba(229,115,115,.3)}
+  .callout h4{font-size:15px;margin-bottom:12px}
+  .callout.warn h4{color:var(--warn)}.callout.red h4{color:var(--red)}
+  .callout ul{list-style:none;display:grid;gap:10px}
+  .callout li{font-size:14px;color:var(--ink-soft);padding-left:20px;position:relative}
+  .callout.warn li::before{content:"▹";position:absolute;left:0;color:var(--warn)}
+  .callout.red li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700}
+  .callout li b{color:var(--ink)}
+  .callout li s{color:var(--ink-dim)}
+
+  .src-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+  .src{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:12.5px}
+  .src .q-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+  .q-primary{background:rgba(79,209,165,.12);color:var(--accent);border:1px solid rgba(79,209,165,.3)}
+  .q-secondary{background:rgba(90,169,255,.12);color:var(--accent-2);border:1px solid rgba(90,169,255,.3)}
+  .src a{word-break:break-word;color:var(--ink-soft)}.src a:hover{color:var(--accent-2)}
+
+  footer{max-width:var(--maxw);margin:66px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:860px){
+    .cmp,.src-list{grid-template-columns:1fr}
+    .sec-sub{display:none}.tbl{display:block;overflow-x:auto}
+    .cpt .prem{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="eyebrow">Deep Research · Часть 3 · Бали / Пхукет</span>
+  <h1>Чем усилить проект на <span class="grad">Бали или Пхукете</span> — концепции-дифференциаторы (кроме wellness)</h1>
+  <p class="lede">Что реально повышает цену и спрос в тропическом курортном девелопменте. Отчёт ранжирован по уровню доказанности: от твёрдо подтверждённых цифр до перспективных, но пока не доказанных концепций. Стратегия — скопировать работающий мировой тренд в регион.</p>
+  <div class="meta-row">
+    <span><b>Дата:</b> июль 2026</span>
+    <span><b>Источников:</b> 29</span>
+    <span><b>Фактов:</b> 87 → 20 подтверждено · 5 опровергнуто</span>
+    <span><b>Метод:</b> состязательная верификация 3 голоса/факт</span>
+  </div>
+  <div class="legend">
+    <div class="lg"><span class="dot t1"></span><b style="color:var(--t1)">Уровень 1</b> — доказано (первичные источники, единогласно)</div>
+    <div class="lg"><span class="dot t2"></span><b style="color:var(--t2)">Уровень 2</b> — частично (механизм/косвенно)</div>
+    <div class="lg"><span class="dot t3"></span><b style="color:var(--t3)">Уровень 3</b> — правдоподобно, но без данных о премии</div>
+  </div>
+</div>
+
+<!-- ============ ГЛАВНЫЙ ВЫВОД ============ -->
+<section>
+  <div class="sec-head"><span class="idx">01</span><h2>Главный вывод</h2><span class="sec-sub">Что работает надёжнее всего</span></div>
+  <div class="prose">
+    <p>Самый доказанный дифференциатор для проекта на Бали/Пхукете — <strong>брендированные резиденции</strong>: глобальная премия к цене <strong>~30–35%</strong> (33% по Savills), до <strong>34–39% в курортных локациях</strong> и <strong>45–60% на развивающихся рынках</strong>. Причём <strong>&gt;80% таких проектов делают отельные бренды</strong> (Aman, Four Seasons, Ritz-Carlton), а не fashion/auto — значит, самый надёжный выбор — отельный оператор.</p>
+    <p><strong>Пхукет уже перегрет брендом:</strong> это 4-й по величине рынок брендированных резиденций в мире (после Дубая, Майами, Нью-Йорка) и лидер курортного сегмента Азии. <strong>Бали — недонасыщен:</strong> лишь 15% предложения, что оставляет свободную нишу — отельно-брендированные кондоминиумы под внутренний индонезийский спрос.</p>
+    <p>Кроме бренда, доказательно повышают цену <strong>виды на воду/природу</strong> (до +59% за полный вид, до +127% за прямой доступ к берегу) и <strong>биофильный дизайн</strong>. <strong>Web3/токенизация</strong> уже применяется в регионе как инструмент доступа дробных инвесторов — но как механизм, а не доказанный драйвер цены.</p>
+    <p style="color:var(--warn)"><strong>Предупреждение:</strong> на насыщенных рынках «имя бренда само по себе» больше не гарантирует премию — она держится только при реальном качестве, управлении и доходности аренды.</p>
+  </div>
+</section>
+
+<!-- ============ РЫНОК ============ -->
+<section>
+  <div class="sec-head"><span class="idx">02</span><h2>Бали vs Пхукет — где свободная ниша</h2><span class="sec-sub">Насыщенность и точки входа</span></div>
+  <div class="cmp">
+    <div class="mkt ph">
+      <span class="fl">🇹🇭</span>
+      <h3>Пхукет — зрелый, конкурентный</h3>
+      <div class="stat">4-й рынок брендированных резиденций в мире · лидер курортного сегмента Азии</div>
+      <ul>
+        <li><b>3 465 юнитов</b> запущено — максимум курортного сегмента Азии</li>
+        <li>Рынок Таиланда: <b>205,3 млрд бат ($6,4 млрд)</b>, +13,3% г/г</li>
+        <li><b>26% всего запущенного предложения Азии</b> (13 124 юнита)</li>
+        <li>Дубай + Майами + Пхукет = 14% доли sun-and-sea курортов</li>
+      </ul>
+      <div class="niche"><b>Стратегия:</b> сегмент отельных брендов уже конкурентный — нужна дифференциация ВНУТРИ него (сервис, доходность, локация), а не просто наличие бренда.</div>
+    </div>
+    <div class="mkt ba">
+      <span class="fl">🇮🇩</span>
+      <h3>Бали — недонасыщен, есть ниши</h3>
+      <div class="stat">Брендированные резиденции — лишь 15% предложения · премия 25–35%</div>
+      <ul>
+        <li>Всего <b>59 проектов / 3 643 юнита</b> (март 2025)</li>
+        <li>Только <b>15% предложения</b> — hospitality-managed</li>
+        <li>Крупные индонезийские девелоперы уходят в Джакарту</li>
+        <li>Премия брендированных <b>25–35%</b></li>
+      </ul>
+      <div class="niche"><b>Свободная ниша:</b> отельно-брендированные кондоминиумы под <b>внутренний индонезийский спрос</b> (weekend-трафик из Джакарты/Сурабаи) — модель сработала в Джакарте, на Бали не занята.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КОНЦЕПЦИИ ============ -->
+<section>
+  <div class="sec-head"><span class="idx">03</span><h2>Концепции-дифференциаторы по уровню доказанности</h2><span class="sec-sub">С премией к цене и применимостью</span></div>
+  <div class="concepts">
+
+    <div class="cpt t1">
+      <div class="top"><span class="badge t1">Уровень 1 · доказано</span><h3>Брендированные резиденции (отельные бренды)</h3><span class="prem">+30–60%</span></div>
+      <p>Самый надёжный дифференциатор. Глобальная премия ~33%, курортная 34–39%, emerging-рынки 45–60%. Рынок вырос ~150% за декаду (700+ проектов), +59% к 2029. <strong>&gt;80% проектов — отельные бренды</strong>, не fashion/auto.</p>
+      <p class="ex"><b>Примеры:</b> Aman (портфель &lt;15 проектов, дефицит → премия выше средней; Aman NY ~$11 444/sqft — рекорд Манхэттена), Four Seasons, Ritz-Carlton, Banyan Tree.</p>
+      <div class="apply"><b>Бали/Пхукет:</b> отельный бренд — самый надёжный выбор. На Пхукете — дифференцироваться внутри сегмента; на Бали — занять нишу домашнего спроса.</div>
+    </div>
+
+    <div class="cpt t1">
+      <div class="top"><span class="badge t1">Уровень 1 · доказано</span><h3>Виды на воду и природу</h3><span class="prem">до +59 / +127%</span></div>
+      <p>Хедонические исследования: полный беспрепятственный вид на воду — <strong>+58,9%</strong> к цене, прямой доступ к берегу/озеру — до <strong>+127%</strong>. Прямой ценовой эффект локации/дизайна.</p>
+      <p class="ex"><b>Источник:</b> Benson et al. (1998), Journal of Real Estate Finance & Economics. Оговорка: данные рынка США 1980–90-х, величина не переносится 1:1, но направление эффекта устойчиво.</p>
+      <div class="apply"><b>Бали/Пхукет:</b> напрямую применимо к waterfront/океанским резиденциям — максимизировать видовые линии в планировках и позиционировании.</div>
+    </div>
+
+    <div class="cpt t2">
+      <div class="top"><span class="badge t2">Уровень 2 · частично</span><h3>Биофильный / бамбуковый эко-дизайн</h3><span class="prem">+20–25%</span></div>
+      <p>Биофильный дизайн (зелень, дневной свет) повышает ценность коммерческих сред: премия <strong>20–25%</strong> за товары в «зелёных» пространствах, +40% продаж при верхнем свете. Поддерживает бамбуковую эко-архитектуру и F&B/retail-компонент.</p>
+      <p class="ex"><b>Примеры:</b> Green Village / IBUKU на Бали (бамбук как икона). <b>Источник:</b> Terrapin «Economics of Biophilia». Оговорка: премия — заявленная готовность платить в рознице, не прямая жилая цена.</p>
+      <div class="apply"><b>Бали/Пхукет:</b> сильнее всего работает на retail/F&B/lifestyle-части и как маркетинговая айдентика; Бали — родина бамбуковой архитектуры.</div>
+    </div>
+
+    <div class="cpt t2">
+      <div class="top"><span class="badge t2">Уровень 2 · частично</span><h3>Web3 / токенизация и fractional ownership</h3><span class="prem muted">механизм ✓ · премия ?</span></div>
+      <p>Уже реально применяется в регионе как инструмент доступа дробных инвесторов и маркетинговый дифференциатор — но верифицирован как <strong>механизм</strong>, а не доказанный эффект на цену.</p>
+      <p class="ex"><b>Примеры:</b> Layan Verde (Пхукет, Sabai/VillaCarte) — доли от <b>$50</b> или от 1 м² на Polygon, оплата картой/крипто/наличными; CoFund + Tokeny — токенизация люкс-отеля на Бали за <b>$10M</b> (ERC3643, вход от $1000).</p>
+      <div class="apply"><b>Бали/Пхукет:</b> расширяет пул покупателей и ускоряет продажи, но заявленные доходности (5–18%) не подтверждены; регуляторные риски крипто в Индонезии/Таиланде требуют отдельной проверки.</div>
+    </div>
+
+    <div class="cpt t3">
+      <div class="top"><span class="badge t3">Уровень 3 · без данных о премии</span><h3>Прочие концепции из брифа</h3><span class="prem muted">не доказано</span></div>
+      <p>Эти категории <strong>не дали переживших верификацию цифр премии</strong> в этом раунде — это не значит, что они не работают, но твёрдой доказательной базы по ним нет. Требуют отдельного целевого исследования по Бали/Пхукету:</p>
+      <p class="ex">🏌️ Гольф / марина / яхты &nbsp;·&nbsp; 🏄 Серфинг-локации &nbsp;·&nbsp; 💻 Digital nomad co-living / co-working &nbsp;·&nbsp; 🎨 Creative/art-комьюнити &nbsp;·&nbsp; 🥂 Private members club, звёздные рестораны, эногастрономия &nbsp;·&nbsp; 🏛 Starchitect (звёздные архитекторы) &nbsp;·&nbsp; 🌱 Регенеративный туризм / net-zero / permaculture &nbsp;·&nbsp; 🏫 Международные школы &nbsp;·&nbsp; 📱 Smart home</p>
+      <div class="apply"><b>Вывод:</b> использовать как дополнение к бренду и видам, но не строить бизнес-кейс на непроверенной премии. По каждой — можно догнать отдельным исследованием.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ЦИФРЫ РЫНКА ============ -->
+<section>
+  <div class="sec-head"><span class="idx">04</span><h2>Подтверждённые цифры</h2><span class="sec-sub">Для бизнес-кейса</span></div>
+  <table class="tbl">
+    <thead><tr><th>Показатель</th><th>Значение</th><th>Комментарий</th></tr></thead>
+    <tbody>
+      <tr><td>Премия брендированных (глобально)</td><td class="g">~33%</td><td>Savills 24/25, unweighted</td></tr>
+      <tr><td>Премия в курортных локациях</td><td class="g">34–39%</td><td>пересмотр Savills 24/25 → 25/26</td></tr>
+      <tr><td>Премия на emerging-рынках</td><td class="g">45–60%</td><td>Дубай до 64% (слабо подтверждено)</td></tr>
+      <tr><td>Доля отельных брендов</td><td class="g">&gt;80%</td><td>Knight Frank — не fashion/auto</td></tr>
+      <tr><td>Рост рынка к 2029</td><td class="g">+59%</td><td>&gt;1000 проектов в 80 странах</td></tr>
+      <tr><td>Полный вид на воду</td><td class="g">+58,9%</td><td>Benson 1998 (хедоническое)</td></tr>
+      <tr><td>Биофильная розница</td><td class="g">+20–25%</td><td>готовность платить (Terrapin)</td></tr>
+      <tr><td>Пхукет / Таиланд</td><td class="g">$6,4 млрд</td><td>+13,3% г/г, 26% предложения Азии</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ ЧЕГО НЕ ДЕЛАТЬ ============ -->
+<section>
+  <div class="sec-head"><span class="idx">05</span><h2>Осторожно: что НЕ подтвердилось</h2><span class="sec-sub">Не использовать в бизнес-кейсе</span></div>
+  <div class="callout red">
+    <h4>✕ Опровергнутые цифры (голос 0-3) — не цитировать</h4>
+    <ul>
+      <li><s>Porsche Design Tower: средняя $15M, до $40M за юнит</s> — опровергнуто</li>
+      <li><s>Бренд ускоряет продажи: W Residences Dubai распродан за 30 дней</s> — опровергнуто</li>
+      <li><s>Таиланд: брендированные вдвое дороже (24,26M vs 12,19M бат, ~+100%)</s> — опровергнуто</li>
+      <li><s>+110% премии за м² для брендированных в Таиланде</s> — опровергнуто</li>
+      <li><s>Layan Verde: 180 000 м², архитектор ТОП-50 мира, −45% на ЖКХ</s> — опровергнуто (промо)</li>
+    </ul>
+  </div>
+  <div class="callout warn" style="margin-top:16px">
+    <h4>⚠ Стратегические предупреждения</h4>
+    <ul>
+      <li><b>Бренд ≠ автоматическая премия.</b> На насыщенных рынках (Дубай, Майами) распространение брендов размыло премию — держится только при реальном качестве, сервисе, дизайне и доходности аренды.</li>
+      <li><b>Пхукет уже конкурентный по бренду</b> — вторичные локации без сильного бренда/управления имеют затяжные циклы продаж.</li>
+      <li><b>Уровень 3 концепций</b> (гольф, digital nomad, школы, регенеративный туризм и т.д.) — без верифицированных данных о премии; не строить бизнес-кейс на них без доп. исследования.</li>
+      <li><b>Токенизация</b> — доказан только механизм, доходности не подтверждены; крипто-регулирование Индонезии/Таиланда не исследовано.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ИСТОЧНИКИ ============ -->
+<section>
+  <div class="sec-head"><span class="idx">06</span><h2>Ключевые источники</h2><span class="sec-sub">Primary / secondary</span></div>
+  <div class="src-list">
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://pdf.savills.com/documents/Branded-Residences-Annual-Report-24-25.pdf" target="_blank">Savills — Branded Residences Annual Report 24/25</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.knightfrank.co.uk/research/article/2025/9/beyond-the-badge-a-new-era-for-branded-residences" target="_blank">Knight Frank — Beyond the Badge (2025)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.nationthailand.com/business/property/40067571" target="_blank">Nation Thailand — рынок Таиланда, Knight Frank Thailand</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.nationthailand.com/business/property/40068062" target="_blank">Nation Thailand — Пхукет, C9 Hotelworks</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.asiapropertyawards.com/en/balis-branded-residences-market-evolves-amid-shifting-investor-trends/" target="_blank">Asia Property Awards — рынок Бали (C9/Horwath HTL)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.brand-atlas.com/journal/branded-residences-sales-velocity-premium-pricing" target="_blank">Brand Atlas — премии и sales velocity</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://robbreport.com/shelter/home-design/branded-residences-giving-real-estate-street-cred-1234828845/" target="_blank">Robb Report — брендированные резиденции</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://www.terrapinbrightgreen.com/reports/the-economics-of-biophilia/" target="_blank">Terrapin Bright Green — Economics of Biophilia (виды, биофилия)</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://sabai-property.com/" target="_blank">Sabai / Layan Verde — токенизация (Пхукет)</a></div>
+    <div class="src"><span class="q-badge q-primary">Primary</span><a href="https://tokeny.com/cofund-partners-with-tokeny-to-tokenize-real-world-assets-in-bali/" target="_blank">Tokeny — CoFund токенизация отеля на Бали</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.6sqft.com/starchitect-condo-prices-grew-39-percent-in-5-years-new-index-reveals/" target="_blank">6sqft — starchitect-индекс (не верифиц. в этом раунде)</a></div>
+    <div class="src"><span class="q-badge q-secondary">Secondary</span><a href="https://www.paradysehomes.com/blog/is-balis-property-market-overheated-paradyse-breaks-down-the-development-surge-supply-risk-and-where-real-opportunity-still-exists" target="_blank">Paradyse — перегрет ли рынок Бали</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Deep Research · Часть 3 · концепции-дифференциаторы для Бали/Пхукета · 29 источников, 112 агентов</span>
+  <span>20 фактов подтверждено · 5 опровергнуто · ранжировано по уровню доказанности</span>
+</footer>
+
+</body>
+</html>
